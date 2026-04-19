@@ -7,11 +7,10 @@ import { Rating } from '../../../shared/ui/Rating';
 import { ButtonBack } from '../../../shared/ui/ButtonBack';
 import { LikeButton } from '../../../shared/ui/LikeButton';
 import { ReviewList } from '../../../widgets/ReviewList/ui/ReviewList';
-import { WithProtection } from '../../../shared/store/HOCs/WithProtection';
+import { WithProtection } from '../../../features/auth';
 import { useGetProductQuery } from '../../../shared/store/api/productsApi';
 import { ProductCartCounter } from '../../../shared/ui/ProductCartCounter/ui/ProductCartCounter';
-import { useAppSelector } from '../../../shared/store/utils';
-import { cartSelectors } from '../../../shared/store/slices/cart';
+import { useCartProducts } from '../../../features/cart';
 import { CartCounter } from '../../../shared/ui/CartCounter';
 
 export const ProductPage = WithProtection(() => {
@@ -19,7 +18,7 @@ export const ProductPage = WithProtection(() => {
 	const { pathname } = location;
 	const productId = pathname.split('/').at(-1) || '';
 
-	const cartProducts = useAppSelector(cartSelectors.getCartProducts);
+	const cartProducts = useCartProducts();
 
 	const { data: product } = useGetProductQuery({ id: productId });
 

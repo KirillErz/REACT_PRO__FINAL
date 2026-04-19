@@ -1,18 +1,18 @@
 import classNames from 'classnames';
 import s from './Header.module.css';
 import { Logo } from '../../../shared/ui/Logo';
-import { Search } from '../../../shared/ui/Search/ui/Search';
+import { Search } from '../../../features/search';
 import { Link } from 'react-router-dom';
 import { useAppSelector } from '../../../shared/store/utils';
 import { userSelectors } from '../../../shared/store/slices/user';
 import { isLiked } from '../../../shared/utils';
 import { useProducts } from '../../../shared/store/hooks/useProducts';
-import { cartSelectors } from '../../../shared/store/slices/cart';
+import { useCartProducts } from '../../../features/cart';
 
 export const Header = () => {
 	const { products } = useProducts();
 	const user = useAppSelector(userSelectors.getUser);
-	const cartProducts = useAppSelector(cartSelectors.getCartProducts);
+	const cartProducts = useCartProducts();
 
 	const likeCount = products.filter((product) =>
 		isLiked(product.likes, user?.id)

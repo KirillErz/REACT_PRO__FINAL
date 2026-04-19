@@ -1,4 +1,4 @@
-import { WithProtection } from '../../../shared/store/HOCs/WithProtection';
+import { WithProtection } from '../../../features/auth';
 import { SignUpForm } from '../../../widgets/SignUpForm';
 
 export const SignUpPage = WithProtection(() => {

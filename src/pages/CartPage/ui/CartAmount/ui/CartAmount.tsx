@@ -1,5 +1,6 @@
 import s from '../../CartPage.module.css';
 import classNames from 'classnames';
+import { Button } from '../../../../../shared/ui/Button';
 
 type CartAmountProps = {
 	products: CartProduct[];
@@ -49,7 +50,7 @@ export const CartAmount = ({ products }: CartAmountProps) => {
 					{`${allPrice - allDiscount} ₽`}
 				</span>
 			</div>
-			<button
+			<Button
 				onClick={handleSubmitCart}
 				className={classNames(
 					s['button'],
@@ -57,7 +58,7 @@ export const CartAmount = ({ products }: CartAmountProps) => {
 					s['button_type_wide']
 				)}>
 				Оформить заказ
-			</button>
+			</Button>
 		</div>
 	);
 };

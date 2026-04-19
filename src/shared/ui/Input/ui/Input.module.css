@@ -1,0 +1,7 @@
+.input {
+	font: inherit;
+}
+
+.input:disabled {
+	cursor: not-allowed;
+}
