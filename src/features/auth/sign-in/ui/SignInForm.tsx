@@ -1,7 +1,8 @@
-import { FC } from 'react';
+import { FC, useState } from 'react';
 import {
 	Avatar,
 	Box,
+	Button,
 	Container,
 	Link,
 	TextField,
@@ -19,17 +20,22 @@ import { SignInFormValues } from '../../model/types';
 import { signInFormSchema } from '../model/validator';
 import { useSignInMutation } from '../../model/authApi';
 import { userActions } from '../../../../entities/user';
+import { Modal } from '../../../../shared/ui/Modal';
 import { getMessageFromError } from '../../../../shared/utils';
 
 export const SignInForm: FC = () => {
 	const dispatch = useDispatch();
 	const location = useLocation();
 	const navigate = useNavigate();
-	const [signInRequestFn] = useSignInMutation();
+	const [isConfirmModalOpen, setIsConfirmModalOpen] = useState(false);
+	const [pendingValues, setPendingValues] = useState<SignInFormValues | null>(
+		null
+	);
+	const [signInRequestFn, { isLoading: isSignInLoading }] = useSignInMutation();
 	const {
 		control,
 		handleSubmit,
-		formState: { errors, isValid, isSubmitting, isSubmitted },
+		formState: { errors, isValid, isSubmitted },
 	} = useForm<SignInFormValues>({
 		defaultValues: {
 			email: '',
@@ -38,7 +44,12 @@ export const SignInForm: FC = () => {
 		resolver: yupResolver(signInFormSchema),
 	});
 
-	const submitHandler: SubmitHandler<SignInFormValues> = async (values) => {
+	const closeConfirmModal = () => {
+		setIsConfirmModalOpen(false);
+		setPendingValues(null);
+	};
+
+	const signIn = async (values: SignInFormValues) => {
 		try {
 			const response = await signInRequestFn(values).unwrap();
 
@@ -62,6 +73,21 @@ export const SignInForm: FC = () => {
 				)
 			);
 		}
+	};
+
+	const submitHandler: SubmitHandler<SignInFormValues> = (values) => {
+		setPendingValues(values);
+		setIsConfirmModalOpen(true);
+	};
+
+	const handleConfirmSignIn = async () => {
+		if (!pendingValues) {
+			return;
+		}
+
+		setIsConfirmModalOpen(false);
+		await signIn(pendingValues);
+		setPendingValues(null);
 	};
 
 	return (
@@ -120,8 +146,8 @@ export const SignInForm: FC = () => {
 
 					<LoadingButton
 						type='submit'
-						disabled={isSubmitted && (!isValid || isSubmitting)}
-						loading={isSubmitting}
+						disabled={(isSubmitted && !isValid) || isSignInLoading}
+						loading={isSignInLoading}
 						fullWidth
 						variant='contained'
 						sx={{ mt: 3, mb: 2 }}>
@@ -134,6 +160,25 @@ export const SignInForm: FC = () => {
 					</Box>
 				</Box>
 			</Box>
+			<Modal isOpen={isConfirmModalOpen} onClose={closeConfirmModal}>
+				<Typography component='h2' variant='h6' sx={{ mb: 2 }}>
+					Вы любите собак?
+				</Typography>
+				<Box display='flex' gap={1.5} justifyContent='flex-end'>
+					<LoadingButton
+						variant='contained'
+						onClick={handleConfirmSignIn}
+						loading={isSignInLoading}>
+						Да
+					</LoadingButton>
+					<Button
+						variant='outlined'
+						onClick={closeConfirmModal}
+						disabled={isSignInLoading}>
+						Нет
+					</Button>
+				</Box>
+			</Modal>
 		</Container>
 	);
 };
