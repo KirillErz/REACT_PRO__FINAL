@@ -3,23 +3,21 @@ import { useLocation } from 'react-router-dom';
 import classNames from 'classnames';
 import truckSVG from '../../../shared/assets/icons/truck.svg';
 import qualitySVG from '../../../shared/assets/icons/quality.svg';
-import { Rating } from '../../../shared/ui/Rating';
+import { Rating } from '../../../features/rating';
 import { ButtonBack } from '../../../shared/ui/ButtonBack';
-import { LikeButton } from '../../../shared/ui/LikeButton';
+import { LikeButton } from '../../../features/product-like';
 import { ReviewList } from '../../../widgets/ReviewList/ui/ReviewList';
-import { WithProtection } from '../../../shared/store/HOCs/WithProtection';
-import { useGetProductQuery } from '../../../shared/store/api/productsApi';
-import { ProductCartCounter } from '../../../shared/ui/ProductCartCounter/ui/ProductCartCounter';
-import { useAppSelector } from '../../../shared/store/utils';
-import { cartSelectors } from '../../../shared/store/slices/cart';
-import { CartCounter } from '../../../shared/ui/CartCounter';
+import { WithProtection } from '../../../features/auth';
+import { CartCounter, ProductCartCounter } from '../../../features/cart';
+import { useGetProductQuery } from '../../../shared/api/queries/productsApi';
+import { useCartProducts } from '../../../entities/cart';
 
 export const ProductPage = WithProtection(() => {
 	const location = useLocation();
 	const { pathname } = location;
 	const productId = pathname.split('/').at(-1) || '';
 
-	const cartProducts = useAppSelector(cartSelectors.getCartProducts);
+	const cartProducts = useCartProducts();
 
 	const { data: product } = useGetProductQuery({ id: productId });
 

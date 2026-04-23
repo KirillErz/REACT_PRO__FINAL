@@ -1,21 +1,25 @@
+import { memo, useCallback } from 'react';
 import { ReactComponent as TrashIcon } from '../../../../../shared/assets/icons/trash.svg';
 import { Link } from 'react-router-dom';
 import s from '../../CartPage.module.css';
 import classNames from 'classnames';
 import { useDispatch } from 'react-redux';
-import { cartActions } from '../../../../../shared/store/slices/cart';
-import { CartCounter } from '../../../../../shared/ui/CartCounter';
+import { Button } from '../../../../../shared/ui/Button';
+import { cartActions } from '../../../../../entities/cart';
+import { CartCounter } from '../../../../../features/cart';
 
 type CartItemProps = {
 	product: CartProduct;
 };
-export const CartItem = ({ product }: CartItemProps) => {
+
+const CartItemComponent = ({ product }: CartItemProps) => {
 	const dispatch = useDispatch();
 	const { id, name, images, price, discount } = product;
 
-	const handleDelete = () => {
+	const handleDelete = useCallback(() => {
 		dispatch(cartActions.deleteCartProduct(id));
-	};
+	}, [dispatch, id]);
+
 	return (
 		<div className={classNames(s['cart-item'])}>
 			<div className={classNames(s['cart-item__desc'])}>
@@ -48,12 +52,16 @@ export const CartItem = ({ product }: CartItemProps) => {
 								</div>
 							</div>
 						</div>
-						<button className={classNames(s['cart-item__bnt-trash'])}>
-							<TrashIcon onClick={handleDelete} />
-						</button>
+						<Button
+							className={classNames(s['cart-item__bnt-trash'])}
+							onClick={handleDelete}>
+							<TrashIcon />
+						</Button>
 					</div>
 				</div>
 			</div>
 		</div>
 	);
 };
+
+export const CartItem = memo(CartItemComponent);

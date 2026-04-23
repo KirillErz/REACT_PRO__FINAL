@@ -1,9 +1,10 @@
+import { useMemo } from 'react';
 import { useLocation } from 'react-router-dom';
-import { userSelectors } from '../slices/user';
 import { useAppSelector } from '../utils';
-import { isLiked } from '../../utils';
+import { useCurrentUser } from '../../../entities/user';
+import { isProductLikedByUser } from '../../../entities/product';
 import { productsSelectors } from '../slices/products';
-import { useGetProductsQuery } from '../api/productsApi';
+import { useGetProductsQuery } from '../../api/queries/productsApi';
 
 export const useProducts = () => {
 	const { pathname } = useLocation();
@@ -20,13 +21,17 @@ export const useProducts = () => {
 		perPage: isFavoritesPage ? undefined : perPage,
 	});
 
-	let products = data?.products || [];
+	const user = useCurrentUser();
+	const products = useMemo(() => {
+		const productList = data?.products ?? [];
+		if (!isFavoritesPage) {
+			return productList;
+		}
 
-	const user = useAppSelector(userSelectors.getUser);
-
-	if (isFavoritesPage) {
-		products = products.filter((product) => isLiked(product.likes, user?.id));
-	}
+		return productList.filter((product) =>
+			isProductLikedByUser(product.likes, user?.id)
+		);
+	}, [data?.products, isFavoritesPage, user?.id]);
 
 	const productsCount = data?.length || 0;
 

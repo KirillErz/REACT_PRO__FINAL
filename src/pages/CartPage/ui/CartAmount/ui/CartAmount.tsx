@@ -1,20 +1,29 @@
+import { memo, useCallback, useMemo } from 'react';
 import s from '../../CartPage.module.css';
 import classNames from 'classnames';
+import { Button } from '../../../../../shared/ui/Button';
 
 type CartAmountProps = {
 	products: CartProduct[];
 };
-export const CartAmount = ({ products }: CartAmountProps) => {
-	const allPrice = products.reduce((acc, p) => p.price * p.count + acc, 0);
-	const allDiscount = products.reduce(
-		(acc, p) => p.discount * p.count + acc,
-		0
+
+const CartAmountComponent = ({ products }: CartAmountProps) => {
+	const allPrice = useMemo(
+		() => products.reduce((acc, p) => p.price * p.count + acc, 0),
+		[products]
+	);
+	const allDiscount = useMemo(
+		() => products.reduce((acc, p) => p.discount * p.count + acc, 0),
+		[products]
+	);
+	const order = useMemo(
+		() => products.map((p) => ({ id: p.id, count: p.count })),
+		[products]
 	);
 
-	const handleSubmitCart = () => {
-		const order = products.map((p) => ({ id: p.id, count: p.count }));
+	const handleSubmitCart = useCallback(() => {
 		console.log('Отправка заказа на сервер: ', JSON.stringify(order, null, 2));
-	};
+	}, [order]);
 
 	return (
 		<div className={classNames(s['cart-amount'])}>
@@ -49,7 +58,7 @@ export const CartAmount = ({ products }: CartAmountProps) => {
 					{`${allPrice - allDiscount} ₽`}
 				</span>
 			</div>
-			<button
+			<Button
 				onClick={handleSubmitCart}
 				className={classNames(
 					s['button'],
@@ -57,7 +66,9 @@ export const CartAmount = ({ products }: CartAmountProps) => {
 					s['button_type_wide']
 				)}>
 				Оформить заказ
-			</button>
+			</Button>
 		</div>
 	);
 };
+
+export const CartAmount = memo(CartAmountComponent);

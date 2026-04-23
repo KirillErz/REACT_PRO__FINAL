@@ -1,24 +1,28 @@
+import { memo, useMemo } from 'react';
 import classNames from 'classnames';
 import s from './Header.module.css';
 import { Logo } from '../../../shared/ui/Logo';
-import { Search } from '../../../shared/ui/Search/ui/Search';
+import { Search } from '../../../features/search';
 import { Link } from 'react-router-dom';
-import { useAppSelector } from '../../../shared/store/utils';
-import { userSelectors } from '../../../shared/store/slices/user';
-import { isLiked } from '../../../shared/utils';
+import { isProductLikedByUser } from '../../../entities/product';
+import { useCartProducts } from '../../../entities/cart';
+import { useAccessToken, useCurrentUser } from '../../../entities/user';
 import { useProducts } from '../../../shared/store/hooks/useProducts';
-import { cartSelectors } from '../../../shared/store/slices/cart';
 
-export const Header = () => {
+const HeaderComponent = () => {
 	const { products } = useProducts();
-	const user = useAppSelector(userSelectors.getUser);
-	const cartProducts = useAppSelector(cartSelectors.getCartProducts);
+	const user = useCurrentUser();
+	const cartProducts = useCartProducts();
 
-	const likeCount = products.filter((product) =>
-		isLiked(product.likes, user?.id)
-	).length;
+	const likeCount = useMemo(
+		() =>
+			products.filter((product) =>
+				isProductLikedByUser(product.likes, user?.id)
+			).length,
+		[products, user?.id]
+	);
 
-	const accessToken = useAppSelector(userSelectors.getAccessToken);
+	const accessToken = useAccessToken();
 
 	return (
 		<header className={s.header}>
@@ -81,3 +85,5 @@ export const Header = () => {
 		</header>
 	);
 };
+
+export const Header = memo(HeaderComponent);
