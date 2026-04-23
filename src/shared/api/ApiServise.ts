@@ -85,7 +85,7 @@ export class Api {
 
 const config = {
 	apiUrl: 'https://api.v2.react-learning.ru',
-	apiToken:'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6ImNseW9mNXFyZDAwMDhuZW9zdXdrNHk3aXIiLCJlbWFpbCI6ImVhYW1vc292QGdtYWlsLmNvbSIsInJvbGVzIjpbIlVTRVIiXSwiaWF0IjoxNzIxMTM0Njk1LCJleHAiOjE3MjExMzUyOTV9.fOgTu9DEX24rHY6ZSl7IiqmqzCNpLZIrOm34xJLL2aI'};
+	apiToken:'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6ImNtb2JwcjYycDAwMWJ0Nnk4aDF0bnQ5M2EiLCJlbWFpbCI6ImVyenlsZXZAZ21haWwuY29tIiwicm9sZXMiOlsiVVNFUiJdLCJpYXQiOjE3NzY5NjI3NzIsImV4cCI6MTc3NzU2NzU3Mn0.IkXOxe5j2TRj4gaCO16_DZ097u1IcDBHSGyHZH-eeB4'};
 
 const AppApi = new Api({
 	baseUrl: config.apiUrl,
