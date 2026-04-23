@@ -1,3 +1,4 @@
+import { memo, useCallback } from 'react';
 import classNames from 'classnames';
 import { toast } from 'react-toastify';
 import { ReactComponent as LikeSvg } from '../../../shared/assets/icons/like.svg';
@@ -15,7 +16,7 @@ type LikeButtonProps = {
 	product: Product;
 };
 
-export const LikeButton = ({ product }: LikeButtonProps) => {
+const LikeButtonComponent = ({ product }: LikeButtonProps) => {
 	const accessToken = useAccessToken();
 	const user = useCurrentUser();
 
@@ -24,7 +25,7 @@ export const LikeButton = ({ product }: LikeButtonProps) => {
 
 	const isLike = isProductLikedByUser(product.likes, user?.id);
 
-	const toggleLike = async () => {
+	const toggleLike = useCallback(async () => {
 		if (!accessToken) {
 			toast.warning('Вы не авторизованы');
 			return;
@@ -38,7 +39,7 @@ export const LikeButton = ({ product }: LikeButtonProps) => {
 			const error = response.error as IErrorResponse;
 			toast.error(error.data.message);
 		}
-	};
+	}, [accessToken, deleteLike, isLike, product.id, setLike]);
 
 	return (
 		<Button
@@ -50,3 +51,5 @@ export const LikeButton = ({ product }: LikeButtonProps) => {
 		</Button>
 	);
 };
+
+export const LikeButton = memo(LikeButtonComponent);

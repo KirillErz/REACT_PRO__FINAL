@@ -1,3 +1,4 @@
+import { memo, useCallback } from 'react';
 import classNames from 'classnames';
 import { Button } from '../../../../shared/ui/Button';
 import { Input } from '../../../../shared/ui/Input';
@@ -9,10 +10,13 @@ type ProductCartCounterProps = {
 	product: Product;
 };
 
-export const ProductCartCounter = ({ product }: ProductCartCounterProps) => {
+const ProductCartCounterComponent = ({ product }: ProductCartCounterProps) => {
 	const { count, handleCount, handleCountMinus, handleCountPlus } =
 		useProductCount();
 	const { addProductToCart } = useAddToCart();
+	const handleAddToCart = useCallback(() => {
+		addProductToCart({ ...product, count });
+	}, [addProductToCart, count, product]);
 
 	return (
 		<div className={classNames('product__btn-wrap')}>
@@ -31,10 +35,12 @@ export const ProductCartCounter = ({ product }: ProductCartCounterProps) => {
 				</Button>
 			</div>
 			<Button
-				onClick={() => addProductToCart({ ...product, count })}
+				onClick={handleAddToCart}
 				className={classNames(s.button, s['button_type_primary'])}>
 				В корзину
 			</Button>
 		</div>
 	);
 };
+
+export const ProductCartCounter = memo(ProductCartCounterComponent);

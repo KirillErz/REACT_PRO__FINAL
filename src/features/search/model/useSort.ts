@@ -1,3 +1,4 @@
+import { useCallback } from 'react';
 import { useAppDispatch, useAppSelector } from '../../../shared/store/utils';
 import {
 	productsActions,
@@ -10,36 +11,40 @@ interface SortParams {
 	href: string;
 }
 
+const sortParams: SortParams[] = [
+	{
+		title: 'Дешевые',
+		value: 'low-price',
+		href: '#',
+	},
+	{
+		title: 'Дорогие',
+		value: 'high-price',
+		href: '#',
+	},
+	{
+		title: 'Новые',
+		value: 'newest',
+		href: '#',
+	},
+	{
+		title: 'Старые',
+		value: 'oldest',
+		href: '#',
+	},
+];
+
 export const useSort = () => {
 	const dispatch = useAppDispatch();
 
 	const sort = useAppSelector(productsSelectors.getSort);
 
-	const setSort = (newSort: Sort) => {
-		dispatch(productsActions.setSort(newSort));
-	};
+	const setSort = useCallback(
+		(newSort: Sort) => {
+			dispatch(productsActions.setSort(newSort));
+		},
+		[dispatch]
+	);
 
-	const sortParams: SortParams[] = [
-		{
-			title: 'Дешевые',
-			value: 'low-price',
-			href: '#',
-		},
-		{
-			title: 'Дорогие',
-			value: 'high-price',
-			href: '#',
-		},
-		{
-			title: 'Новые',
-			value: 'newest',
-			href: '#',
-		},
-		{
-			title: 'Старые',
-			value: 'oldest',
-			href: '#',
-		},
-	];
 	return { sort, setSort, sortParams };
 };

@@ -1,4 +1,4 @@
-import { ChangeEvent } from 'react';
+import { ChangeEvent, useCallback } from 'react';
 import { useDispatch } from 'react-redux';
 import { useAppSelector } from '../../../shared/store/utils';
 import { cartActions, cartSelectors } from '../../../entities/cart';
@@ -13,28 +13,31 @@ export const useCartCount = (productId: string) => {
 
 	const { id, count, stock } = product;
 
-	const handleIncrement = () => {
+	const handleIncrement = useCallback(() => {
 		const newCount = count + 1;
 		const validCount = newCount > MAX_COUNT ? MAX_COUNT : newCount;
 		dispatch(cartActions.setCartProductCount({ id, count: validCount }));
-	};
+	}, [count, dispatch, id]);
 
-	const handleDecrement = () => {
+	const handleDecrement = useCallback(() => {
 		const newCount = count - 1;
 		const validCount = newCount < MIN_COUNT ? MIN_COUNT : newCount;
 		dispatch(cartActions.setCartProductCount({ id, count: validCount }));
-	};
+	}, [count, dispatch, id]);
 
-	const handleSetCount = (e: ChangeEvent<HTMLInputElement>) => {
-		const newCount = +e.target.value;
-		const validCount =
-			newCount > MAX_COUNT
-				? MAX_COUNT
-				: newCount < MIN_COUNT
-				? MIN_COUNT
-				: newCount;
-		dispatch(cartActions.setCartProductCount({ id, count: validCount }));
-	};
+	const handleSetCount = useCallback(
+		(e: ChangeEvent<HTMLInputElement>) => {
+			const newCount = +e.target.value;
+			const validCount =
+				newCount > MAX_COUNT
+					? MAX_COUNT
+					: newCount < MIN_COUNT
+					? MIN_COUNT
+					: newCount;
+			dispatch(cartActions.setCartProductCount({ id, count: validCount }));
+		},
+		[dispatch, id]
+	);
 
 	return { count, stock, handleSetCount, handleIncrement, handleDecrement };
 };

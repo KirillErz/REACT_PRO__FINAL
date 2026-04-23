@@ -1,42 +1,74 @@
+import { ReactNode, memo, useCallback, useMemo } from 'react';
+import { Link } from 'react-router-dom';
+
 import { useCartProducts } from '../../../entities/cart';
 import { Card as ProductCardEntity } from '../../../entities/product';
+import { Button } from '../../../shared/ui/Button';
 import { CartCounter, useAddToCart } from '../../cart';
 import { LikeButton } from '../../product-like';
-import { Button } from '../../../shared/ui/Button';
 import s from '../../../entities/product/ui/Card/Card.module.css';
-import { Link } from 'react-router-dom';
 
 type CardProps = {
 	product: Product;
 };
 
-export const ProductCard = ({ product }: CardProps) => {
+const ProductCardComponent = ({ product }: CardProps) => {
 	const { id } = product;
 	const cartProducts = useCartProducts();
-	const isProductInCart = cartProducts.some((p) => p.id === id);
+	const isProductInCart = useMemo(
+		() => cartProducts.some((p) => p.id === id),
+		[cartProducts, id]
+	);
 	const { addProductToCart } = useAddToCart();
+
+	const handleAddToCart = useCallback(() => {
+		addProductToCart({ ...product, count: 1 });
+	}, [addProductToCart, product]);
+
+	const wrapCardLink = useCallback(
+		({
+			children,
+			className,
+			product: linkProduct,
+		}: {
+			children: ReactNode;
+			className: string;
+			product: Product;
+		}) => (
+			<Link className={className} to={`/products/${linkProduct.id}`}>
+				{children}
+			</Link>
+		),
+		[]
+	);
+
+	const topRightContent = useMemo(
+		() => <LikeButton product={product} />,
+		[product]
+	);
+	const bottomContent = useMemo(
+		() =>
+			isProductInCart ? (
+				<CartCounter productId={id} />
+			) : (
+				<Button
+					onClick={handleAddToCart}
+					disabled={isProductInCart}
+					className={`${s.card__cart} ${s.card__btn} ${s.card__btn_type_primary}`}>
+					В корзину
+				</Button>
+			),
+		[handleAddToCart, id, isProductInCart]
+	);
 
 	return (
 		<ProductCardEntity
 			product={product}
-			wrapLink={({ children, className, product }) => (
-				<Link className={className} to={`/products/${product.id}`}>
-					{children}
-				</Link>
-			)}
-			topRightContent={<LikeButton product={product} />}
-			bottomContent={
-				isProductInCart ? (
-					<CartCounter productId={id} />
-				) : (
-					<Button
-						onClick={() => addProductToCart({ ...product, count: 1 })}
-						disabled={isProductInCart}
-						className={`${s.card__cart} ${s.card__btn} ${s.card__btn_type_primary}`}>
-						В корзину
-					</Button>
-				)
-			}
+			wrapLink={wrapCardLink}
+			topRightContent={topRightContent}
+			bottomContent={bottomContent}
 		/>
 	);
 };
+
+export const ProductCard = memo(ProductCardComponent);

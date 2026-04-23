@@ -1,3 +1,4 @@
+import { memo } from 'react';
 import classNames from 'classnames';
 import s from './Price.module.css';
 
@@ -6,7 +7,7 @@ type PriceProps = {
 	discountPrice: number;
 };
 
-export const Price = ({ price, discountPrice }: PriceProps) => {
+const PriceComponent = ({ price, discountPrice }: PriceProps) => {
 	return (
 		<div className={classNames(s['price-small'], s['price-wrap'])}>
 			<span className={classNames(s['price_old'], s['price_left'])}>
@@ -18,3 +19,5 @@ export const Price = ({ price, discountPrice }: PriceProps) => {
 		</div>
 	);
 };
+
+export const Price = memo(PriceComponent);

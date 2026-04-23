@@ -1,4 +1,4 @@
-import { ReactNode } from 'react';
+import { ReactNode, memo, useMemo } from 'react';
 import classNames from 'classnames';
 import { Price } from '../Price/Price';
 import s from './Card.module.css';
@@ -14,7 +14,7 @@ type CardProps = {
 	}) => ReactNode;
 };
 
-export const Card = ({
+const CardComponent = ({
 	product,
 	topRightContent,
 	bottomContent,
@@ -22,14 +22,17 @@ export const Card = ({
 }: CardProps) => {
 	const { discount, price, name, tags, images } = product;
 
-	const cardContent = (
-		<>
-			<img src={images} alt={name} className={s.card__image} loading='lazy' />
-			<div className={s.card__desc}>
-				<Price price={price} discountPrice={discount} />
-				<h3 className={s.card__name}>{name}</h3>
-			</div>
-		</>
+	const cardContent = useMemo(
+		() => (
+			<>
+				<img src={images} alt={name} className={s.card__image} loading='lazy' />
+				<div className={s.card__desc}>
+					<Price price={price} discountPrice={discount} />
+					<h3 className={s.card__name}>{name}</h3>
+				</div>
+			</>
+		),
+		[discount, images, name, price]
 	);
 
 	return (
@@ -66,3 +69,5 @@ export const Card = ({
 		</article>
 	);
 };
+
+export const Card = memo(CardComponent);

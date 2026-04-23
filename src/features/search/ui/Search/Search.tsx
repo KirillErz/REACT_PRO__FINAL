@@ -1,14 +1,22 @@
+import { ChangeEvent, memo, useCallback } from 'react';
 import s from './Search.module.css';
 import { Button } from '../../../../shared/ui/Button';
 import { Input } from '../../../../shared/ui/Input';
 import { useProductSearch } from '../../model/useProductSearch';
 
-export const Search = () => {
+const SearchComponent = () => {
 	const { searchValue, setSearchValue } = useProductSearch();
 
-	const handleClearSearchText = () => {
+	const handleClearSearchText = useCallback(() => {
 		setSearchValue('');
-	};
+	}, [setSearchValue]);
+
+	const handleSearchChange = useCallback(
+		(e: ChangeEvent<HTMLInputElement>) => {
+			setSearchValue(e.target.value);
+		},
+		[setSearchValue]
+	);
 
 	return (
 		<form className={s.search}>
@@ -17,7 +25,7 @@ export const Search = () => {
 				className={s['search__input']}
 				placeholder='Поиск'
 				value={searchValue}
-				onChange={(e) => setSearchValue(e.target.value)}
+				onChange={handleSearchChange}
 			/>
 			{searchValue.length > 0 && (
 				<Button className={s['search__btn']} onClick={handleClearSearchText}>
@@ -41,3 +49,5 @@ export const Search = () => {
 		</form>
 	);
 };
+
+export const Search = memo(SearchComponent);

@@ -1,3 +1,4 @@
+import { memo, useMemo } from 'react';
 import classNames from 'classnames';
 import s from './Header.module.css';
 import { Logo } from '../../../shared/ui/Logo';
@@ -8,14 +9,18 @@ import { useCartProducts } from '../../../entities/cart';
 import { useAccessToken, useCurrentUser } from '../../../entities/user';
 import { useProducts } from '../../../shared/store/hooks/useProducts';
 
-export const Header = () => {
+const HeaderComponent = () => {
 	const { products } = useProducts();
 	const user = useCurrentUser();
 	const cartProducts = useCartProducts();
 
-	const likeCount = products.filter((product) =>
-		isProductLikedByUser(product.likes, user?.id)
-	).length;
+	const likeCount = useMemo(
+		() =>
+			products.filter((product) =>
+				isProductLikedByUser(product.likes, user?.id)
+			).length,
+		[products, user?.id]
+	);
 
 	const accessToken = useAccessToken();
 
@@ -80,3 +85,5 @@ export const Header = () => {
 		</header>
 	);
 };
+
+export const Header = memo(HeaderComponent);

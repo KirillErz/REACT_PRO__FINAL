@@ -1,10 +1,10 @@
-import { ButtonHTMLAttributes, FC } from 'react';
+import { ButtonHTMLAttributes, FC, memo } from 'react';
 import classNames from 'classnames';
 import s from './Button.module.css';
 
 type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement>;
 
-export const Button: FC<ButtonProps> = ({
+const ButtonComponent: FC<ButtonProps> = ({
 	className,
 	type = 'button',
 	...props
@@ -17,3 +17,5 @@ export const Button: FC<ButtonProps> = ({
 		/>
 	);
 };
+
+export const Button = memo(ButtonComponent);

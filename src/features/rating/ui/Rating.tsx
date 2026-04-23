@@ -1,3 +1,4 @@
+import { memo, useMemo } from 'react';
 import { ReactComponent as Star } from '../../../shared/assets/icons/star.svg';
 
 type TRating = {
@@ -5,10 +6,13 @@ type TRating = {
 	isEdit?: boolean;
 	onChange?: (rating: number) => void;
 };
-export const Rating = ({ rating = 0, isEdit = false, onChange }: TRating) => {
+
+const RatingComponent = ({ rating = 0, isEdit = false, onChange }: TRating) => {
+	const stars = useMemo(() => [...Array(5)], []);
+
 	return (
 		<div>
-			{[...Array(5)].map((_e, i) => (
+			{stars.map((_e, i) => (
 				<span key={i} style={{ cursor: isEdit ? 'pointer' : 'default' }}>
 					<Star
 						onClick={() => onChange?.(i)}
@@ -19,3 +23,5 @@ export const Rating = ({ rating = 0, isEdit = false, onChange }: TRating) => {
 		</div>
 	);
 };
+
+export const Rating = memo(RatingComponent);

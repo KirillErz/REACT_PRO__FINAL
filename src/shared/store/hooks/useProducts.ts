@@ -1,3 +1,4 @@
+import { useMemo } from 'react';
 import { useLocation } from 'react-router-dom';
 import { useAppSelector } from '../utils';
 import { useCurrentUser } from '../../../entities/user';
@@ -20,15 +21,17 @@ export const useProducts = () => {
 		perPage: isFavoritesPage ? undefined : perPage,
 	});
 
-	let products = data?.products || [];
-
 	const user = useCurrentUser();
+	const products = useMemo(() => {
+		const productList = data?.products ?? [];
+		if (!isFavoritesPage) {
+			return productList;
+		}
 
-	if (isFavoritesPage) {
-		products = products.filter((product) =>
+		return productList.filter((product) =>
 			isProductLikedByUser(product.likes, user?.id)
 		);
-	}
+	}, [data?.products, isFavoritesPage, user?.id]);
 
 	const productsCount = data?.length || 0;
 

@@ -1,3 +1,4 @@
+import { memo } from 'react';
 import classNames from 'classnames';
 import { Button } from '../../../../shared/ui/Button';
 import { Input } from '../../../../shared/ui/Input';
@@ -8,7 +9,7 @@ type CartCounterProps = {
 	productId: string;
 };
 
-export const CartCounter = ({ productId }: CartCounterProps) => {
+const CartCounterComponent = ({ productId }: CartCounterProps) => {
 	const { count, stock, handleSetCount, handleIncrement, handleDecrement } =
 		useCartCount(productId);
 
@@ -34,3 +35,5 @@ export const CartCounter = ({ productId }: CartCounterProps) => {
 		</div>
 	);
 };
+
+export const CartCounter = memo(CartCounterComponent);

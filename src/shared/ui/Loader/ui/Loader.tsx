@@ -1,4 +1,4 @@
-import { FC } from 'react';
+import { FC, memo } from 'react';
 import classNames from 'classnames';
 import { CircularProgress } from '@mui/material';
 import s from './Loader.module.css';
@@ -9,7 +9,7 @@ type LoaderProps = {
 	className?: string;
 };
 
-export const Loader: FC<LoaderProps> = ({
+const LoaderComponent: FC<LoaderProps> = ({
 	size = 40,
 	centered = false,
 	className,
@@ -26,3 +26,5 @@ export const Loader: FC<LoaderProps> = ({
 		</div>
 	);
 };
+
+export const Loader = memo(LoaderComponent);
