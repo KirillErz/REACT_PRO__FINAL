@@ -1,5 +1,4 @@
-import { WithProtection } from '../../../features/auth';
-import { SignUpForm } from '../../../widgets/SignUpForm';
+import { SignUpForm, WithProtection } from '../../../features/auth';
 
 export const SignUpPage = WithProtection(() => {
 	return <SignUpForm />;

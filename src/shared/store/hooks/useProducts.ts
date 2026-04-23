@@ -1,9 +1,9 @@
 import { useLocation } from 'react-router-dom';
-import { userSelectors } from '../slices/user';
 import { useAppSelector } from '../utils';
-import { isLiked } from '../../utils';
+import { useCurrentUser } from '../../../entities/user';
+import { isProductLikedByUser } from '../../../entities/product';
 import { productsSelectors } from '../slices/products';
-import { useGetProductsQuery } from '../api/productsApi';
+import { useGetProductsQuery } from '../../api/queries/productsApi';
 
 export const useProducts = () => {
 	const { pathname } = useLocation();
@@ -22,10 +22,12 @@ export const useProducts = () => {
 
 	let products = data?.products || [];
 
-	const user = useAppSelector(userSelectors.getUser);
+	const user = useCurrentUser();
 
 	if (isFavoritesPage) {
-		products = products.filter((product) => isLiked(product.likes, user?.id));
+		products = products.filter((product) =>
+			isProductLikedByUser(product.likes, user?.id)
+		);
 	}
 
 	const productsCount = data?.length || 0;

@@ -3,15 +3,14 @@ import { useLocation } from 'react-router-dom';
 import classNames from 'classnames';
 import truckSVG from '../../../shared/assets/icons/truck.svg';
 import qualitySVG from '../../../shared/assets/icons/quality.svg';
-import { Rating } from '../../../shared/ui/Rating';
+import { Rating } from '../../../features/rating';
 import { ButtonBack } from '../../../shared/ui/ButtonBack';
-import { LikeButton } from '../../../shared/ui/LikeButton';
+import { LikeButton } from '../../../features/product-like';
 import { ReviewList } from '../../../widgets/ReviewList/ui/ReviewList';
 import { WithProtection } from '../../../features/auth';
-import { useGetProductQuery } from '../../../shared/store/api/productsApi';
-import { ProductCartCounter } from '../../../shared/ui/ProductCartCounter/ui/ProductCartCounter';
-import { useCartProducts } from '../../../features/cart';
-import { CartCounter } from '../../../shared/ui/CartCounter';
+import { CartCounter, ProductCartCounter } from '../../../features/cart';
+import { useGetProductQuery } from '../../../shared/api/queries/productsApi';
+import { useCartProducts } from '../../../entities/cart';
 
 export const ProductPage = WithProtection(() => {
 	const location = useLocation();

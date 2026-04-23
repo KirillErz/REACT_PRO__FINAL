@@ -1,6 +1,6 @@
 import s from './CartPage.module.css';
 import classNames from 'classnames';
-import { useCartProducts } from '../../../features/cart';
+import { useCartProducts } from '../../../entities/cart';
 import { CartList } from './CartList';
 import { CartAmount } from './CartAmount';
 

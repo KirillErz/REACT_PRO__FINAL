@@ -1,13 +1,12 @@
 import { ComponentType, FC } from 'react';
 import { Navigate, useLocation } from 'react-router-dom';
-import { useAppSelector } from '../../../shared/store/utils';
-import { userSelectors } from '../../../shared/store/slices/user';
+import { useAccessToken } from '../../../entities/user';
 
 export const WithProtection = <P extends object>(
 	WrappedComponent: ComponentType<P>
 ) => {
 	const ReturnedComponent: FC<P> = (props) => {
-		const accessToken = useAppSelector(userSelectors.getAccessToken);
+		const accessToken = useAccessToken();
 		const location = useLocation();
 
 		const authPaths = ['/signin', '/signup'];

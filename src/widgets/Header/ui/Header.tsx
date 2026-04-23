@@ -3,22 +3,21 @@ import s from './Header.module.css';
 import { Logo } from '../../../shared/ui/Logo';
 import { Search } from '../../../features/search';
 import { Link } from 'react-router-dom';
-import { useAppSelector } from '../../../shared/store/utils';
-import { userSelectors } from '../../../shared/store/slices/user';
-import { isLiked } from '../../../shared/utils';
+import { isProductLikedByUser } from '../../../entities/product';
+import { useCartProducts } from '../../../entities/cart';
+import { useAccessToken, useCurrentUser } from '../../../entities/user';
 import { useProducts } from '../../../shared/store/hooks/useProducts';
-import { useCartProducts } from '../../../features/cart';
 
 export const Header = () => {
 	const { products } = useProducts();
-	const user = useAppSelector(userSelectors.getUser);
+	const user = useCurrentUser();
 	const cartProducts = useCartProducts();
 
 	const likeCount = products.filter((product) =>
-		isLiked(product.likes, user?.id)
+		isProductLikedByUser(product.likes, user?.id)
 	).length;
 
-	const accessToken = useAppSelector(userSelectors.getAccessToken);
+	const accessToken = useAccessToken();
 
 	return (
 		<header className={s.header}>

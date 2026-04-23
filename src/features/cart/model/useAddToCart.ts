@@ -1,5 +1,5 @@
-import { cartActions } from '../../../shared/store/slices/cart';
 import { useAppDispatch } from '../../../shared/store/utils';
+import { cartActions } from '../../../entities/cart';
 
 export const useAddToCart = () => {
 	const dispatch = useAppDispatch();

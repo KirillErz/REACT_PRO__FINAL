@@ -3,9 +3,9 @@ import { Link } from 'react-router-dom';
 import s from '../../CartPage.module.css';
 import classNames from 'classnames';
 import { useDispatch } from 'react-redux';
-import { cartActions } from '../../../../../shared/store/slices/cart';
-import { CartCounter } from '../../../../../shared/ui/CartCounter';
 import { Button } from '../../../../../shared/ui/Button';
+import { cartActions } from '../../../../../entities/cart';
+import { CartCounter } from '../../../../../features/cart';
 
 type CartItemProps = {
 	product: CartProduct;
